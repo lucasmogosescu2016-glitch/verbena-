@@ -1123,7 +1123,8 @@ let pmk='';function padMem(){const o=S&&S.mn||{},k=lang+JSON.stringify(o);if(k==
 const _=null,SONG=[
  {m:[7,_,8,7,5,4,5,_,4,_,5,4,1,0,1,_,0,1,4,5,7,_,7,8,10,8,7,5,4,_,_,_],c:[[0,4,7],[1,5,8],[0,4,7],[0,4,7]]},
  {m:[12,_,12,10,8,7,8,_,10,_,10,8,7,5,7,_,8,7,5,4,5,_,4,1,0,1,4,1,0,_,_,_],c:[[0,4,7],[-2,1,5],[1,5,8],[0,4,7]]},
- {m:[7,4,7,12,11,_,9,_,7,5,4,5,7,_,4,_,5,2,5,9,7,_,5,_,4,7,4,2,0,_,_,_],c:[[0,4,7],[0,4,7],[-5,-1,2],[0,4,7]]}],ORD=[0,0,1,1,2,2];
+ {m:[7,4,7,12,11,_,9,_,7,5,4,5,7,_,4,_,5,2,5,9,7,_,5,_,4,7,4,2,0,_,_,_],c:[[0,4,7],[0,4,7],[-5,-1,2],[0,4,7]]},
+ {m:[7,_,5,3,7,_,3,2,6,_,7,6,3,_,2,_,3,_,5,7,8,7,5,3,2,3,2,_,0,_,_,_],c:[[0,3,7],[2,6,9],[-4,0,3],[0,3,7]],g:1}],ORD=[0,0,1,1,3,3,2,2];
 let MUS=null,mvol=.7,mustep=0,mut=0,mub=null,musrc=null;try{const v=localStorage.vlMus;if(v!=null)mvol=clamp(+v||0,0,1)}catch(e){}
 const mnode=()=>{if(!MUS||MUS.context!=AC){MUS=AC.createGain();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;MUS.connect(c).connect(AC.destination)}return MUS};
 const mn=(f,t,d,ty,v,cut)=>{const o=AC.createOscillator(),a=AC.createGain(),l=AC.createBiquadFilter();o.type=ty;o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(cut*1.6,t);l.frequency.exponentialRampToValueAtTime(cut,t+d*.6);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(v,t+.012);a.gain.setValueAtTime(v,t+Math.max(.013,d*.55));a.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(l).connect(a).connect(mnode());o.start(t);o.stop(t+d+.02)};
@@ -1135,13 +1136,13 @@ function mstep(i,t,md){const d=md=='f'?.168:md=='c'?.36:.216;
  const S0=SONG[ORD[(i>>5)%ORD.length]],j=i%32,c=S0.c[j>>3],n=S0.m[j];
  if(j%4==0)mn(HZ((j%8==0?c[0]:c[2]>7?c[2]-12:c[2])-24),t,d*1.7,'sawtooth',.3,420);
  if(j%4==2)c.forEach(q=>mn(HZ(q-(q>5?12:0)),t,d*.8,'sawtooth',.05,1700));
- if(n!=_){let k=1;while(j+k<32&&S0.m[j+k]===_&&k<3)k++;const D=d*(k>1?k*.85:.92);mn(HZ(n),t,D,'sawtooth',.13,2300);mn(HZ(n)*1.006,t,D,'square',.045,2000);if(md=='f'||ORD[(i>>5)%6]==1)mn(HZ(n-12),t,D,'sawtooth',.06,1600)}
- if(j%4==0)drum('k',t,.55);if(j%4==2)drum('s',t,.3);drum('h',t,j%2?.13:.07);if(j>27)drum('s',t,.14+.05*(j-28));return d}
+ if(n!=_){let k=1;while(j+k<32&&S0.m[j+k]===_&&k<3)k++;const D=d*(k>1?k*.85:.92);mn(HZ(n),t,D,'sawtooth',.13,2000);mn(HZ(n)*1.006,t,D,'square',.035,1700);if(md=='f'||ORD[(i>>5)%ORD.length]==1)mn(HZ(n-12),t,D,'sawtooth',.06,1600)}
+ if(S0.g&&j%2==0){mn(HZ(36),t,.07,'triangle',.035,6000);mn(HZ(43),t+.02,.06,'triangle',.022,6000)}if(j%4==0)drum('k',t,.55);if(j%4==2)drum('s',t,.3);drum('h',t,j%2?.13:.07);if(j>27)drum('s',t,.14+.05*(j-28));return d}
 const mode=()=>role=='pad'||view=='pad'?'':S&&view=='game'?['intro','save'].includes(S.ph)?'c':['cd','mg'].includes(S.ph)?'f':'b':'b';
 let mmd='';
 setInterval(()=>{if(!AC||AC.state!='running')return;const md=mode(),n=mnode(),now=AC.currentTime,on=md&&!mute&&!document.hidden&&mvol>0,talk=(src&&now-(playM.t0||-9)<2.6)||(window.speechSynthesis&&speechSynthesis.speaking);n.gain.setTargetAtTime(on?mvol*(view=='game'?1:.7)*(talk?.3:1):0,now,.07);
  if(mub){if(!musrc&&on){musrc=AC.createBufferSource();musrc.buffer=mub;musrc.loop=true;musrc.connect(n);musrc.start()}return}
- if(!on){mut=0;return}if(md!=mmd){if((md=='c')!=(mmd=='c'))mustep=0;mmd=md}if(mut<now)mut=now+.06;while(mut<now+.3)mut+=mstep(mustep++,mut,md)},80);
+ if(!on){mut=0;return}if(md!=mmd){if((md=='c')!=(mmd=='c'))mustep=0;else if(md=='f')mustep=32*Math.floor(Math.random()*ORD.length);mmd=md}if(mut<now)mut=now+.06;while(mut<now+.3)mut+=mstep(mustep++,mut,md)},80);
 async function setMus(d){try{const b=await dec(d);const a=adjust(b);if(musrc){try{musrc.stop()}catch(e){}musrc=null}const g0=a.gain*.55,q=b.numberOfChannels;for(let c=0;c<q;c++){const x=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]*=g0}mub=b;mut=0;return true}catch(e){toast('No he podido leer ese audio. Prueba con un MP3.')}}
 function musUI(){$('muv').value=Math.round(mvol*100);$('mub').textContent=L(mub?'Quitar mi música':'Poner mi música')}
 $('muv').oninput=()=>{mvol=$('muv').value/100;try{localStorage.vlMus=mvol}catch(e){}};
