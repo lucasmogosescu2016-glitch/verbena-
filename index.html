@@ -74,7 +74,7 @@ label.f{display:grid;gap:4px;flex:1 1 150px}
 </style>
 <canvas id="cv" aria-label="Pantalla del juego"></canvas>
 <section class="scr" id="home">
- <div class="top"><select class="lang" aria-label="Idioma / Sprache / Limbă"><option value="es">Español</option><option value="de">Deutsch</option><option value="ro">Română</option></select><claude-share></claude-share></div>
+ <div class="top"><select class="lang" aria-label="Idioma / Sprache / Limbă"><option value="es">Español</option><option value="de">Deutsch</option><option value="ro">Română</option></select><button class="mz">Música: sí</button><claude-share></claude-share></div>
  <h1>La Verbena Loca</h1>
  <div class="acts">
   <button class="go" id="bNew">Crear partida</button>
@@ -115,9 +115,9 @@ label.f{display:grid;gap:4px;flex:1 1 150px}
 </section>
 <section class="scr" id="stats" hidden><div class="card"><div class="row sp"><h2>Clasificación eterna</h2><button class="go" id="stB">Volver</button></div><div id="stl"></div></div></section>
 <section class="scr" id="ctl" hidden><div class="card"><div class="row sp"><h2>Controles</h2><button class="go" id="cB">Volver</button></div><p>Pulsa sobre una acción y luego la tecla o el botón que quieras. Se guarda solo en este ordenador.</p><p>Se ilumina en verde lo que estás pulsando.</p><div id="cl"></div></div></section>
-<section class="scr" id="snds" hidden><div class="card"><div class="row sp"><h2>Memes y sonidos</h2><button class="go" id="sB">Volver</button></div><p>Saltan solos durante la partida. También puedes lanzarlos tú: teclas del 1 al 9 en el ordenador o los botones del móvil. Con «Poner mi audio» cambias cualquiera por un archivo tuyo, que se guarda solo en este ordenador.</p><h2 style="font-size:22px">Música</h2><p>La música suena en el ordenador, no en el móvil. Si pones tu propia canción, se repite sin parar.</p><div class="row" style="margin-bottom:22px"><label class="f">Volumen de la música<input type="range" id="muv" min="0" max="100" style="padding:0;accent-color:var(--red)"></label><button class="sun" id="mub">Poner mi música</button><input type="file" id="muf" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden></div><button class="sun" id="mAll" style="margin-bottom:14px">Añadir varios audios</button><input type="file" id="mF" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden><div id="mlist"></div><h2 style="margin-top:26px">Fotos de memes</h2><p>Salen solas cuando alguien la lía o gana. Añade también las tuyas, valen GIF. Se guardan solo en este ordenador.</p><div class="row"><button class="sun" id="pAdd">Añadir fotos</button><button class="sun" id="pCut">Recortar una lámina</button><button class="go" id="pPk">Cargar paquete de memes</button><button id="pEx">Exportar todo</button><button id="pPair">Emparejar con mis sonidos</button></div><input type="file" id="pK" accept=".json,application/json" hidden><input type="file" id="pG" accept="image/*" hidden><input type="file" id="pF" accept="image/*" multiple hidden><div id="plist"></div></div></section>
+<section class="scr" id="snds" hidden><div class="card"><div class="row sp"><h2>Memes y sonidos</h2><button class="go" id="sB">Volver</button></div><p>Saltan solos durante la partida. También puedes lanzarlos tú: teclas del 1 al 9 en el ordenador o los botones del móvil. Con «Poner mi audio» cambias cualquiera por un archivo tuyo, que se guarda solo en este ordenador.</p><h2 style="font-size:22px">Música</h2><p>La música suena en el ordenador, no en el móvil. Si pones tu propia canción, se repite sin parar.</p><div class="row" style="margin-bottom:22px"><label class="f">Volumen de la música<input type="range" id="muv" min="0" max="100" style="padding:0;accent-color:var(--red)"></label><button class="mz">Música: sí</button><button class="sun" id="mub">Poner mi música</button><input type="file" id="muf" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden></div><button class="sun" id="mAll" style="margin-bottom:14px">Añadir varios audios</button><input type="file" id="mF" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden><div id="mlist"></div><h2 style="margin-top:26px">Fotos de memes</h2><p>Salen solas cuando alguien la lía o gana. Añade también las tuyas, valen GIF. Se guardan solo en este ordenador.</p><div class="row"><button class="sun" id="pAdd">Añadir fotos</button><button class="sun" id="pCut">Recortar una lámina</button><button class="go" id="pPk">Cargar paquete de memes</button><button id="pEx">Exportar todo</button><button id="pPair">Emparejar con mis sonidos</button></div><input type="file" id="pK" accept=".json,application/json" hidden><input type="file" id="pG" accept="image/*" hidden><input type="file" id="pF" accept="image/*" multiple hidden><div id="plist"></div></div></section>
 <div id="rx" hidden><div id="rxf"></div><b id="rxt"></b></div>
-<div id="bar" hidden><select class="lang" aria-label="Idioma / Sprache / Limbă"><option value="es">Español</option><option value="de">Deutsch</option><option value="ro">Română</option></select><button id="bMu">Sonido: sí</button><button id="bFs">Pantalla completa</button><button id="bEx">Salir</button></div>
+<div id="bar" hidden><select class="lang" aria-label="Idioma / Sprache / Limbă"><option value="es">Español</option><option value="de">Deutsch</option><option value="ro">Română</option></select><button class="mz">Música: sí</button><button id="bMu">Sonido: sí</button><button id="bFs">Pantalla completa</button><button id="bEx">Salir</button></div>
 <section class="scr" id="ih" hidden style="z-index:8;background:#33182bcc;display:grid;place-items:center"><div class="card" role="dialog" aria-modal="true" style="max-width:560px"><h2>Así lo instalas</h2><ol id="ihl" style="padding-left:1.3em;line-height:1.5"></ol><button class="go" id="ihx">Entendido</button></div></section>
 <div id="toast" hidden role="status"></div>
 <script src="./qrcode.js"></script><script src="./peerjs.min.js"></script>
@@ -578,6 +578,8 @@ Eso es un nudo, no una sarma|Das ist ein Knoten, keine Sarma|Ăsta-i nod, nu sar
 La abuela está orgullosa|Oma ist stolz|Bunica e mândră
 La abuela te ha pillado|Oma hat dich erwischt|Te-a prins bunica
 ¡Libres!|Frei!|Liberi!
+Música: sí|Musik: an|Muzică: da
+Música: no|Musik: aus|Muzică: nu
 `;
 // ===== utilidades =====
 const PAGE_URL=location.origin+location.pathname;
@@ -1050,7 +1052,7 @@ const LX={de:{},ro:{}};for(const l of LANGS.split('\n')){const[a,b,c]=l.split('|
 let lang='es',lpick=0;try{const l=localStorage.vlLang;if(l){lang=l;lpick=1}}catch(e){}
 const L=s=>LX[lang]&&LX[lang][s]||s,F=(k,...a)=>L(k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const stat=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const k=n.data.trim();if(LX.de[k]&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))stat.push([n,k])}}
-function setLang(l,p){lang=LX[l]||l=='es'?l:'es';if(p){lpick=1;try{localStorage.vlLang=lang}catch(e){}}document.documentElement.lang=lang;stat.forEach(([n,k])=>n.data=L(k));document.querySelectorAll('.lang').forEach(s=>s.value=lang);mu();if(view=='lobby')lobbyUI(1);if(view=='pad')padUI(1)}
+function setLang(l,p){lang=LX[l]||l=='es'?l:'es';if(p){lpick=1;try{localStorage.vlLang=lang}catch(e){}}document.documentElement.lang=lang;stat.forEach(([n,k])=>n.data=L(k));document.querySelectorAll('.lang').forEach(s=>s.value=lang);mu();mzU();if(view=='lobby')lobbyUI(1);if(view=='pad')padUI(1)}
 // ===== memes ===== sonidos propios; las voces las pone el navegador
 let NB;const noise=(d,v,w=0,fr=1000,q=1,ty='bandpass',f2)=>{if(!NB){NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain(),t=AC.currentTime+w;s.buffer=NB;f.type=ty;f.Q.value=q;f.frequency.setValueAtTime(fr,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(a).connect(AC.destination);s.start(t,Math.random());s.stop(t+d)};
 // las voces y los altavoces tardan un poco: la imagen espera justo lo mismo
@@ -1119,35 +1121,40 @@ function sndUI(){const b=$('mlist');b.textContent='';const E=(t,x)=>Object.assig
  u.onclick=()=>{if(BUF[i]){for(const o of[BUF,ADJ,NM,MO])delete o[i];idb('readwrite',s=>s.delete(i)).catch(()=>{});idb('readwrite',s=>s.delete('n'+i)).catch(()=>{});sndUI()}else f.click()};f.onchange=async()=>{if(f.files[0]&&await addFile(f.files[0],i)!=null)playM(i);sndUI()};r.append(l,p,u,f);
  if(BUF[i]){const x=E('input',{id:'mn'+i,value:NM[i],maxLength:22,placeholder:L('Nombre del sonido')}),q=E('select',{id:'mo'+i}),d=E('small',{textContent:ADJ[i].dur.toFixed(1)+' s'});x.setAttribute('aria-label',L('Nombre del sonido'));q.setAttribute('aria-label',L('Cuándo suena'));for(const[v,t]of[['b','Al fallar'],['g','Al ganar'],['x','Siempre'],...CTXL])q.append(E('option',{value:v,textContent:L(t)}));q.value=MO[i];x.onchange=()=>{NM[i]=x.value.trim();keep(i)};q.onchange=()=>{MO[i]=q.value;keep(i)};const w=E('div',{className:'mine'});w.append(x,q,d);r.append(w)}b.append(r)})}
 let pmk='';function padMem(){const o=S&&S.mn||{},k=lang+JSON.stringify(o);if(k==pmk)return;pmk=k;const b=$('pm');b.textContent='';MEM.map((_,i)=>i).filter(i=>i<8||o[i]).slice(0,12).forEach(i=>{const x=document.createElement('button');x.textContent=o[i]?String(o[i]).slice(0,22):L(MEM[i][0]);x.onpointerdown=e=>{e.preventDefault();MC[0]++;MC[1]=i};b.append(x)})}
-// ===== musica ===== balcan, polca y castillo; todo sintetizado
-const _=null,SONG=[
- {m:[7,_,8,7,5,4,5,_,4,_,5,4,1,0,1,_,0,1,4,5,7,_,7,8,10,8,7,5,4,_,_,_],c:[[0,4,7],[1,5,8],[0,4,7],[0,4,7]]},
- {m:[12,_,12,10,8,7,8,_,10,_,10,8,7,5,7,_,8,7,5,4,5,_,4,1,0,1,4,1,0,_,_,_],c:[[0,4,7],[-2,1,5],[1,5,8],[0,4,7]]},
- {m:[7,4,7,12,11,_,9,_,7,5,4,5,7,_,4,_,5,2,5,9,7,_,5,_,4,7,4,2,0,_,_,_],c:[[0,4,7],[0,4,7],[-5,-1,2],[0,4,7]]},
- {m:[7,_,5,3,7,_,3,2,6,_,7,6,3,_,2,_,3,_,5,7,8,7,5,3,2,3,2,_,0,_,_,_],c:[[0,3,7],[2,6,9],[-4,0,3],[0,3,7]],g:1}],ORD=[0,0,1,1,3,3,2,2];
-let MUS=null,mvol=.7,mustep=0,mut=0,mub=null,musrc=null;try{const v=localStorage.vlMus;if(v!=null)mvol=clamp(+v||0,0,1)}catch(e){}
+// ===== musica ===== suave y siempre distinta: acordes, bajo y melodia se inventan sobre la marcha
+let MUS=null,mvol=.55,mzo=0,mustep=0,mut=0,mub=null,musrc=null;try{const v=localStorage.vlMus2;if(v!=null)mvol=clamp(+v||0,0,1);mzo=+localStorage.vlMz||0}catch(e){}
 const mnode=()=>{if(!MUS||MUS.context!=AC){MUS=AC.createGain();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;MUS.connect(c).connect(AC.destination)}return MUS};
-const mn=(f,t,d,ty,v,cut)=>{const o=AC.createOscillator(),a=AC.createGain(),l=AC.createBiquadFilter();o.type=ty;o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(cut*1.6,t);l.frequency.exponentialRampToValueAtTime(cut,t+d*.6);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(v,t+.012);a.gain.setValueAtTime(v,t+Math.max(.013,d*.55));a.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(l).connect(a).connect(mnode());o.start(t);o.stop(t+d+.02)};
+// nota pulsada: seno con un armonico que se apaga enseguida
+const pl=(f,t,d,v,h=2,hv=.25,at=.006)=>{for(const[m,q,k]of[[1,v,1],[h,v*hv,.45]]){const o=AC.createOscillator(),a=AC.createGain();o.type='sine';o.frequency.value=f*m;a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(q,t+at);a.gain.exponentialRampToValueAtTime(.0004,t+d*k);o.connect(a).connect(mnode());o.start(t);o.stop(t+d*k+.03)}};
 const drum=(k,t,v)=>{if(k=='k'){const o=AC.createOscillator(),a=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(a).connect(mnode());o.start(t);o.stop(t+.22);return}
  if(!NB){NB=AC.createBuffer(1,44100*2,44100);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain(),d=k=='s'?.13:.045;s.buffer=NB;f.type=k=='s'?'bandpass':'highpass';f.frequency.value=k=='s'?1900:7500;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(a).connect(mnode());s.start(t,Math.random());s.stop(t+d+.01)};
-const HZ=n=>293.66*2**(n/12);
-function mstep(i,t,md){const d=md=='f'?.168:md=='c'?.36:.216;
- if(md=='c'){const b=[0,0,-4,-5][(i>>3)%4];if(i%8==0)mn(HZ(b-24),t,d*7,'sawtooth',.2,260);if(i%4==0)[0,3,7].forEach(q=>mn(HZ(b+q-12),t,d*3.6,'triangle',.07,900));const l=[12,_,11,_,8,_,7,_,8,_,7,5,3,_,_,_][i%16];if(l!=_)mn(HZ(l),t,d*1.7,'triangle',.16,1500);if(i%8==0)drum('k',t,.4);return d}
- const S0=SONG[ORD[(i>>5)%ORD.length]],j=i%32,c=S0.c[j>>3],n=S0.m[j];
- if(j%4==0)mn(HZ((j%8==0?c[0]:c[2]>7?c[2]-12:c[2])-24),t,d*1.7,'sawtooth',.3,420);
- if(j%4==2)c.forEach(q=>mn(HZ(q-(q>5?12:0)),t,d*.8,'sawtooth',.05,1700));
- if(n!=_){let k=1;while(j+k<32&&S0.m[j+k]===_&&k<3)k++;const D=d*(k>1?k*.85:.92);mn(HZ(n),t,D,'sawtooth',.13,2000);mn(HZ(n)*1.006,t,D,'square',.035,1700);if(md=='f'||ORD[(i>>5)%ORD.length]==1)mn(HZ(n-12),t,D,'sawtooth',.06,1600)}
- if(S0.g&&j%2==0){mn(HZ(36),t,.07,'triangle',.035,6000);mn(HZ(43),t+.02,.06,'triangle',.022,6000)}if(j%4==0)drum('k',t,.55);if(j%4==2)drum('s',t,.3);drum('h',t,j%2?.13:.07);if(j>27)drum('s',t,.14+.05*(j-28));return d}
+const HZ=n=>261.63*2**(n/12);
+// progresiones: grado de la raiz y si es menor
+const PRG=[[[0,0],[9,1],[5,0],[7,0]],[[0,0],[4,1],[5,0],[7,0]],[[9,1],[5,0],[0,0],[7,0]],[[5,0],[7,0],[4,1],[9,1]],[[0,0],[5,0],[2,1],[7,0]],[[2,1],[7,0],[0,0],[9,1]]],PRC=[[[9,1],[5,0],[2,1],[4,1]],[[9,1],[2,1],[5,0],[4,1]]],
+ VOZ=[[1.5,4,.18],[2.2,2,.12],[1.1,3,.2],[1.9,5,.07]];
+const MS={};
+function nueva(md){const P=md=='c'?PRC:PRG;let k;do k=ri(P.length);while(P.length>1&&k==MS.k);MS.k=k;MS.p=P[k];MS.key=pick([-5,-3,-2,0,2]);let v;do v=ri(VOZ.length);while(v==MS.v);MS.v=v;MS.n=(MS.n||0)+1;MS.solo=MS.n%3!=0;
+ const mot=()=>{const m=Array(16).fill(-1),N=md=='f'?6:4;let x=ri(5);for(let i=0;i<N;i++){m[pick(md=='f'?[0,2,3,4,6,8,10,11,12,14]:[0,3,4,6,8,10,12])]=x;x=clamp(x+pick([-2,-1,-1,1,1,2]),0,7)}return m};const a=mot(),b=mot();MS.m=[a,a,b,Math.random()<.5?a:mot()]}
+const PEN=[0,2,4,7,9,12,14,16];
+function mstep(i,t,md){const d=md=='f'?.19:md=='c'?.34:.27,j=i%64;if(j==0||!MS.p||MS.md!=md){if(MS.md!=md||j==0)nueva(md);MS.md=md}
+ const bar=j>>4,q=j%16,[r,mi]=MS.p[bar],K=MS.key,ch=[0,mi?3:4,7],hu=rnd(.012);
+ if(q==0||q==10||(md=='f'&&q==6))pl(HZ(K+r-(r>4?36:24)),t,d*(q?3:5),.3,2,.3,.012);
+ const sp=md=='f'?[4,12]:md=='c'?[0]:[2,8];if(sp.includes(q))ch.forEach((n,z)=>pl(HZ(K+(r+n)%12-(md=='c'?12:0)),t+z*.022,md=='f'?d*3:d*8,.055,2,.12,.02));
+ const m=MS.m[bar][q];if(m>=0&&MS.solo){let n=PEN[m];if(mi&&q==0)n=PEN.reduce((a,b)=>Math.abs(b-(r%12)-3)<Math.abs(a-(r%12)-3)?b:a);const[l,h,hv]=VOZ[MS.v];pl(HZ(K+n+(md=='c'?0:12)),t+hu,l*(md=='f'?.5:.8),.11,h,hv)}
+ if(md=='f'){if(q%8==0)drum('k',t,.26);if(q%4==2)drum('h',t,.05);if(q%8==4)drum('s',t,.06)}else if(md=='b'){if(q==0)drum('k',t,.14);if(q%8==4)drum('h',t,.035)}
+ return d}
 const mode=()=>role=='pad'||view=='pad'?'':S&&view=='game'?['intro','save'].includes(S.ph)?'c':['cd','mg'].includes(S.ph)?'f':'b':'b';
 let mmd='';
-setInterval(()=>{if(!AC||AC.state!='running')return;const md=mode(),n=mnode(),now=AC.currentTime,on=md&&!mute&&!document.hidden&&mvol>0,talk=(src&&now-(playM.t0||-9)<2.6)||(window.speechSynthesis&&speechSynthesis.speaking);n.gain.setTargetAtTime(on?mvol*(view=='game'?1:.7)*(talk?.3:1):0,now,.07);
- if(mub){if(!musrc&&on){musrc=AC.createBufferSource();musrc.buffer=mub;musrc.loop=true;musrc.connect(n);musrc.start()}return}
- if(!on){mut=0;return}if(md!=mmd){if((md=='c')!=(mmd=='c'))mustep=0;else if(md=='f')mustep=32*Math.floor(Math.random()*ORD.length);mmd=md}if(mut<now)mut=now+.06;while(mut<now+.3)mut+=mstep(mustep++,mut,md)},80);
+setInterval(()=>{if(!AC||AC.state!='running')return;const md=mode(),n=mnode(),now=AC.currentTime,on=md&&!mute&&!mzo&&!document.hidden&&mvol>0,talk=(src&&now-(playM.t0||-9)<2.6)||(window.speechSynthesis&&speechSynthesis.speaking);n.gain.setTargetAtTime(on?mvol*(view=='game'?1:.7)*(talk?.3:1):0,now,.07);
+ if(mub){if(!on&&mzo&&musrc){try{musrc.stop()}catch(e){}musrc=null}if(!musrc&&on){musrc=AC.createBufferSource();musrc.buffer=mub;musrc.loop=true;musrc.connect(n);musrc.start()}return}
+ if(!on){mut=0;return}if(md!=mmd){mustep=0;mmd=md}if(mut<now)mut=now+.06;while(mut<now+.3)mut+=mstep(mustep++,mut,md)},80);
 async function setMus(d){try{const b=await dec(d);const a=adjust(b);if(musrc){try{musrc.stop()}catch(e){}musrc=null}const g0=a.gain*.55,q=b.numberOfChannels;for(let c=0;c<q;c++){const x=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]*=g0}mub=b;mut=0;return true}catch(e){toast('No he podido leer ese audio. Prueba con un MP3.')}}
 function musUI(){$('muv').value=Math.round(mvol*100);$('mub').textContent=L(mub?'Quitar mi música':'Poner mi música')}
-$('muv').oninput=()=>{mvol=$('muv').value/100;try{localStorage.vlMus=mvol}catch(e){}};
+$('muv').oninput=()=>{mvol=$('muv').value/100;try{localStorage.vlMus2=mvol}catch(e){}};
 $('mub').onclick=()=>{if(mub){try{musrc&&musrc.stop()}catch(e){}musrc=mub=null;idb('readwrite',s=>s.delete('mus')).catch(()=>{});musUI()}else $('muf').click()};
 $('muf').onchange=async()=>{const f=$('muf').files[0];$('muf').value='';if(!f)return;const d=await f.arrayBuffer();if(await setMus(d))idb('readwrite',s=>s.put(d,'mus')).catch(()=>toast('Audio puesto, pero no se guardará al cerrar'));musUI()};
+
+const mzU=()=>document.querySelectorAll('.mz').forEach(b=>{b.textContent=L(mzo?'Música: no':'Música: sí');b.setAttribute('aria-pressed',!mzo)});document.querySelectorAll('.mz').forEach(b=>b.onclick=()=>{unlock();mzo=mzo?0:1;try{localStorage.vlMz=mzo}catch(e){}mzU();b.blur()});
 // ===== imagenes de reaccion =====
 const PIC={};let rx=null;const ND={},node=i=>{const d=PIC[i].d;if(!ND[i]||ND[i].k!=d){const m=ND[i]=new Image();m.k=d;m.alt='';m.src=d;m.decode?.().catch(()=>{})}return ND[i]};
 const RX=[['b','La cabra te juzga'],['b','¡A tu cuarto!'],['b','Aquí yace tu dignidad'],['b','{0}, ¿qué ha sido eso?'],['b','Error 404: talento no encontrado'],['g','Modo jefe'],['g','El toro aprueba'],['g','THE GOAT']];
