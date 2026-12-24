@@ -1314,11 +1314,18 @@ function mstep(i,t,md){const d=md=='f'?.19:md=='c'?.34:.27,j=i%64;if(j==0||!MS.p
  const m=MS.m[bar][q];if(m>=0&&MS.solo){let n=PEN[m];if(mi&&q==0)n=PEN.reduce((a,b)=>Math.abs(b-(r%12)-3)<Math.abs(a-(r%12)-3)?b:a);const[l,h,hv]=VOZ[MS.v];pl(HZ(K+n+(md=='c'?0:12)),t+hu,l*(md=='f'?.5:.8),.11,h,hv)}
  if(md=='f'){if(q%8==0)drum('k',t,.26);if(q%4==2)drum('h',t,.05);if(q%8==4)drum('s',t,.06)}else if(md=='b'){if(q==0)drum('k',t,.14);if(q%8==4)drum('h',t,.035)}
  return d}
-const mode=()=>role=='pad'||view=='pad'?'':S&&view=='game'?['intro','save'].includes(S.ph)?'c':['cd','mg'].includes(S.ph)?'f':'b':'b';
+const tactil=matchMedia('(pointer:coarse)').matches;
+const mode=()=>role=='pad'||view=='pad'||view=='join'||tactil&&view=='home'?'':S&&view=='game'?['intro','save'].includes(S.ph)?'c':['cd','mg'].includes(S.ph)?'f':'b':'b';
+// cada mapa trae su cancion (musica/0..3.mp3). undefined: sin pedir, 0: cargando, null: no hay y toca la musica inventada
+const CAN={};let sonando=null;
+async function carga(k){try{const r=await fetch('musica/'+k+'.mp3');if(!r.ok)throw 0;const b=await dec(await r.arrayBuffer()),g0=adjust(b).gain*.6;for(let c=0;c<b.numberOfChannels;c++){const x=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]*=g0}CAN[k]=b}catch(e){CAN[k]=null;setTimeout(()=>{if(CAN[k]===null)delete CAN[k]},60000)}}
+const cancion=k=>{if(CAN[k]===undefined){CAN[k]=0;carga(k)}return CAN[k]};
+const callar=now=>{if(!sonando)return;const{s,v}=sonando;sonando=null;try{v.gain.cancelScheduledValues(now);v.gain.setTargetAtTime(0,now,.35);s.stop(now+1.6)}catch(e){}};
+function suena(k,now,n){if(sonando&&sonando.k==k)return;callar(now);if(!CAN[k])return;const s=AC.createBufferSource(),v=AC.createGain();s.buffer=CAN[k];s.loop=true;v.gain.setValueAtTime(0,now);v.gain.linearRampToValueAtTime(1,now+1.2);s.connect(v).connect(n);s.start();sonando={k,s,v}}
 let mmd='';
 setInterval(()=>{if(!AC||AC.state!='running')return;const md=mode(),n=mnode(),now=AC.currentTime,on=md&&!mute&&!mzo&&!document.hidden&&mvol>0,talk=(src&&now-(playM.t0||-9)<2.6)||(window.speechSynthesis&&speechSynthesis.speaking);n.gain.setTargetAtTime(on?mvol*(view=='game'?1:.7)*(talk?.3:1):0,now,.07);
- if(mub){if(!on&&mzo&&musrc){try{musrc.stop()}catch(e){}musrc=null}if(!musrc&&on){musrc=AC.createBufferSource();musrc.buffer=mub;musrc.loop=true;musrc.connect(n);musrc.start()}return}
- if(!on){mut=0;return}if(md!=mmd){mustep=0;mmd=md}if(mut<now)mut=now+.06;while(mut<now+.3)mut+=mstep(mustep++,mut,md)},80);
+ if(mub){callar(now);if(!on&&mzo&&musrc){try{musrc.stop()}catch(e){}musrc=null}if(!musrc&&on){musrc=AC.createBufferSource();musrc.buffer=mub;musrc.loop=true;musrc.connect(n);musrc.start()}return}
+ if(on&&cancion(MP)!==null){mut=0;suena(MP,now,n);return}callar(now);if(!on){mut=0;return}if(md!=mmd){mustep=0;mmd=md}if(mut<now)mut=now+.06;while(mut<now+.3)mut+=mstep(mustep++,mut,md)},80);
 async function setMus(d){try{const b=await dec(d);const a=adjust(b);if(musrc){try{musrc.stop()}catch(e){}musrc=null}const g0=a.gain*.55,q=b.numberOfChannels;for(let c=0;c<q;c++){const x=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]*=g0}mub=b;mut=0;return true}catch(e){toast('No he podido leer ese audio. Prueba con un MP3.')}}
 function musUI(){$('muv').value=Math.round(mvol*100);$('mub').textContent=L(mub?'Quitar mi música':'Poner mi música')}
 $('muv').oninput=()=>{mvol=$('muv').value/100;try{localStorage.vlMus2=mvol}catch(e){}};
