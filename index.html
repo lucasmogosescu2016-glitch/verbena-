@@ -596,6 +596,8 @@ Sala ampliada, cabéis todos|Lobby vergrößert, alle passen rein|Sala s-a mări
 Peinado hacia atrás|Zurückgekämmt|Pe spate
 Bigote fino con perilla|Feiner Schnurrbart mit Kinnbart|Mustață fină cu cioc
 Camisa|Hemd|Cămașă
+Corto con puntas|Kurz mit Spitzen|Scurt cu vârfuri
+Camiseta con franja|T-Shirt mit Streifen|Tricou cu dungă
 Elige el mapa|Such dir die Karte aus|Alege harta
 ¡OLÉ!|OLÉ!|OLÉ!
 `;
@@ -623,14 +625,14 @@ const grad=(y0,y1,a,b)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorSto
 // ===== personajes =====
 const SK=['#ffdcbf','#f6c39a','#e0a274','#b97a4e','#8a5636','#5d3825'],HC=['#2a1c1a','#5b3420','#9a5b2b','#e0ac4a','#c94a22','#b9b4b0','#2f7fd6','#e0559c'],
 SH=['#e2402f','#1d49b8','#13a08a','#ffc43d','#8a4bd0','#ff7fa8','#f4f1ea','#3a3340'];
-const PT=['#3b4a78','#2b2b33','#8a5a3a','#c9b38a','#e2402f','#2f8f5b','#8a4bd0','#f4f1ea'],SO=['#ffffff','#2b2b33','#e2402f','#1f7fe0','#ffc43d','#ff7fa8','#6b3528','#5fd0a0'];
-const OP=[['Piel',SK],['Pelo',['Calvo','Corto','Tupé','Rizos','Largo','Coleta','Cresta','Flequillo','Afro','Trenzas','Melena bob','Moño','Alborotado','Peinado hacia atrás']],['Color de pelo',HC],['Barba',['Nada','Perilla','Bigote','Barba','Barbón','Bigote con sombra','Barba completa','Bigote fino con perilla']],['Gafas',['No','Redondas','De sol','De corazón','Montura dorada']],['Sombrero',['No','Gorra','De paja','Vikingo','De fiesta','Pollo','Gorra atrás','Gorro','Vaquero','Auriculares','Chistera']],['Color de arriba',SH],['Dorsal',null],
- ['Color de pantalón',PT],['Tipo de ropa',['Trikot','Rayas','Sudadera','Traje','Vestido','Peto','Chaqueta','Tirantes','Camisa']],['Zapatos',SO],['Expresión',['Normal','Contento','Enfadado','Dormido','Pestañas','Chulito']],['Complemento',['No','Pendientes','Cadena','Capa','Bufanda','Mochila','Guantes de portero']],['Color del sombrero',SH],['Pantalón',['Pantalón largo','Pantalón corto']],['Estatura',['Normal','Alto y fuerte','Bajito']]];
+const PT=['#3b4a78','#2b2b33','#8a5a3a','#c9b38a','#e2402f','#2f8f5b','#8a4bd0','#f4f1ea','#a9cde4'],SO=['#ffffff','#2b2b33','#e2402f','#1f7fe0','#ffc43d','#ff7fa8','#6b3528','#5fd0a0'];
+const OP=[['Piel',SK],['Pelo',['Calvo','Corto','Tupé','Rizos','Largo','Coleta','Cresta','Flequillo','Afro','Trenzas','Melena bob','Moño','Alborotado','Peinado hacia atrás','Corto con puntas']],['Color de pelo',HC],['Barba',['Nada','Perilla','Bigote','Barba','Barbón','Bigote con sombra','Barba completa','Bigote fino con perilla']],['Gafas',['No','Redondas','De sol','De corazón','Montura dorada']],['Sombrero',['No','Gorra','De paja','Vikingo','De fiesta','Pollo','Gorra atrás','Gorro','Vaquero','Auriculares','Chistera']],['Color de arriba',SH],['Dorsal',null],
+ ['Color de pantalón',PT],['Tipo de ropa',['Trikot','Rayas','Sudadera','Traje','Vestido','Peto','Chaqueta','Tirantes','Camisa','Camiseta con franja']],['Zapatos',SO],['Expresión',['Normal','Contento','Enfadado','Dormido','Pestañas','Chulito']],['Complemento',['No','Pendientes','Cadena','Capa','Bufanda','Mochila','Guantes de portero']],['Color del sombrero',SH],['Pantalón',['Pantalón largo','Pantalón corto']],['Estatura',['Normal','Alto y fuerte','Bajito']]];
 const TABS=[['Cara',[0,11,3,4]],['Pelo',[1,2,5,13]],['Ropa',[9,6,7,14,8,10,15]],['Extras',[12]]];
 const rz=(p,n)=>Math.random()<p?0:ri(n);
 const rav=()=>[ri(6),ri(14),ri(6),rz(.6,8),rz(.65,5),rz(.45,11),ri(8),ri(100),ri(8),rz(.25,9),ri(8),rz(.35,6),rz(.45,7),ri(8),ri(2),rz(.7,3)];
 // Lucas y Caleb, dibujados
-const DUO=[['Lucas',[1,12,1,5,4,0,1,27,1,0,3,1,6,3,0,0]],['Caleb',[1,12,2,6,0,9,6,0,0,2,0,5,0,7,0,1]],['Joshua',[1,13,0,7,0,0,6,0,1,8,1,5,0,6,0,1]]];
+const DUO=[['Lucas',[1,12,1,5,4,0,1,27,1,0,3,1,6,3,0,0]],['Caleb',[1,12,2,6,0,9,6,0,0,2,0,5,0,7,0,1]],['Joshua',[1,13,0,7,0,0,6,0,1,8,1,5,0,6,0,1]],['Ricardo',[0,14,1,0,0,0,7,0,8,9,1,0,0,7,1,1]]];
 // las figuras antiguas (8 valores) siguen valiendo
 const okav=a=>{a=Array.isArray(a)&&a.length>=8?a:[1,1,0,0,0,0,0,1];return OP.map((o,i)=>{const d=i==13?a[6]:0;let v=Math.floor(+(a[i]??d));if(!isFinite(v))v=0;return clamp(v,0,i==7?99:o[1].length-1)})};
 // origen en los pies; unos 125 de alto
@@ -642,12 +644,12 @@ function guy(x,y,s,av,o={}){av=okav(av);const [sk,ha,hc,be,gl,ht,sh,nu,pc,ou,so,
   if(xt==3)pth(`M-20 -58 L20 -58 L${30-f*(12+w*4)} -6 Q0 2 ${-30-f*(12-w*4)} -6z`,HA);
   if(xt==5){rr(-27,-58,54,42,12,HA);rr(-27,-34,54,8,3,'#33182b44',null)}
   // piernas
-  for(const d of[-1,1]){const ly=d*w>0?-d*w*8:0,bare=ou==4;rr(d*9-7,-24+ly,14,20,5,bare||pt?S:P,INK,3.5);if(pt&&!bare)rr(d*9-8,-25+ly,16,11,4,P,INK,3);el(d*9+3*f,-4+ly,11,6,SO[so],INK,3.5)}
+  for(const d of[-1,1]){const ly=d*w>0?-d*w*8:0,bare=ou==4;rr(d*9-7,-24+ly,14,20,5,bare||pt?S:P,INK,3.5);if(pt&&!bare)rr(d*9-8,-25+ly,16,14,4,P,INK,3);el(d*9+3*f,-4+ly,11,6,SO[so],INK,3.5)}
   // brazos + cuerpo
   const up=o.up?1:0;for(const d of[-1,1]){g.save();g.translate(d*19,-48);g.rotate(up?d*2.5+Math.sin(T*14)*.2*d:-d*.35+w*.5*d);rr(-6,0,12,24,6,ou==7?S:C,INK,3.5);if(ou==1){g.fillStyle='#fff';g.fillRect(-4,6,8,4);g.fillRect(-4,14,8,4)}if(xt==6)el(0,28,10,10,HA,INK,3.5);else el(0,26,7,7,S,INK,3.5);g.restore()}
-  if(ou==4)pth('M-15 -54 Q0 -60 15 -54 L29 -12 Q0 -4 -29 -12z',C);else rr(-21,-56,42,38,13,C,INK,4);g.save();g.beginPath();g.roundRect(-19,-54,38,34,11);g.clip();if(ou==1){g.fillStyle='#fff';for(const y of[-50,-38,-26])g.fillRect(-20,y,40,5)}if(ou==3){poly([[-12,-56],[12,-56],[0,-28]],'#fff',INK,3);poly([[-3.5,-52],[3.5,-52],[5,-36],[0,-30],[-5,-36]],HA,INK,2)}if(ou==6){g.fillStyle='#fff';g.fillRect(-9,-56,18,40);g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(-9,-58,18,44)}if(ou==5){g.fillStyle=P;g.fillRect(-14,-44,28,30);g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(-14,-44,28,34);for(const d of[-1,1]){g.strokeStyle=P;g.lineWidth=6;g.beginPath();g.moveTo(d*11,-42);g.lineTo(d*15,-58);g.stroke();el(d*10,-41,2.6,2.6,SUN,INK,1.5)}}g.fillStyle='rgba(51,24,43,.16)';g.fillRect(8,-60,20,50);g.restore();
+  if(ou==4)pth('M-15 -54 Q0 -60 15 -54 L29 -12 Q0 -4 -29 -12z',C);else rr(-21,-56,42,38,13,C,INK,4);g.save();g.beginPath();g.roundRect(-19,-54,38,34,11);g.clip();if(ou==1){g.fillStyle='#fff';for(const y of[-50,-38,-26])g.fillRect(-20,y,40,5)}if(ou==3){poly([[-12,-56],[12,-56],[0,-28]],'#fff',INK,3);poly([[-3.5,-52],[3.5,-52],[5,-36],[0,-30],[-5,-36]],HA,INK,2)}if(ou==6){g.fillStyle='#fff';g.fillRect(-9,-56,18,40);g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(-9,-58,18,44)}if(ou==9){for(const[a,c]of[[0,'#fff'],[3.6,'#e2402f'],[7.2,'#fff']])poly([[11+a,-58],[14.6+a,-58],[4.6+a,-28],[1+a,-28]],c,null)}if(ou==5){g.fillStyle=P;g.fillRect(-14,-44,28,30);g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(-14,-44,28,34);for(const d of[-1,1]){g.strokeStyle=P;g.lineWidth=6;g.beginPath();g.moveTo(d*11,-42);g.lineTo(d*15,-58);g.stroke();el(d*10,-41,2.6,2.6,SUN,INK,1.5)}}g.fillStyle='rgba(51,24,43,.16)';g.fillRect(8,-60,20,50);g.restore();
   if(ou==2){pth('M-12 -26 h24 l3 8 h-30z','#33182b30',INK,2.5);for(const d of[-1,1])pth(`M${d*5} -54 v10`,null,'#fff',2.5)}
-  if(ou!=3&&ou!=5&&ou!=8&&!(ou==2&&!nu)&&!o.nn)tx(nu,0,ou==2?-37:-36,ou==6?14:17,ou==6||sh==3||sh==6?INK:'#fff',{s:ou==1?3:0,sc:sh==3||sh==6?'#fff':INK,b:1,mw:ou==6?16:30});
+  if(ou!=3&&ou!=5&&ou!=8&&ou!=9&&!(ou==2&&!nu)&&!o.nn)tx(nu,0,ou==2?-37:-36,ou==6?14:17,ou==6||sh==3||sh==6?INK:'#fff',{s:ou==1?3:0,sc:sh==3||sh==6?'#fff':INK,b:1,mw:ou==6?16:30});
   if(ou==8){poly([[-9,-57],[9,-57],[0,-42]],S,INK,2);g.strokeStyle=INK;g.lineWidth=2.5;g.beginPath();g.moveTo(0,-42);g.lineTo(0,-21);g.stroke();for(const y of[-37,-30,-23])el(3.8,y,1.6,1.6,'#b9a99a',null);for(const d of[-1,1])poly([[d*17,-60],[d*7,-60],[0,-43],[d*13,-41]],C,INK,2.8)}
   if(ou==2)pth('M-24 -58 Q0 -40 24 -58 Q20 -70 0 -70 Q-20 -70 -24 -58z',C);
   // pelo detras
@@ -680,6 +682,7 @@ function guy(x,y,s,av,o={}){av=okav(av);const [sk,ha,hc,be,gl,ht,sh,nu,pc,ou,so,
   if(ha==3)for(let i=0;i<5;i++)el(-22+i*11,-106-(i==2?4:i%4?2:0),9,8,HH,INK,3);
   if(ha==13){pth('M-31 -76 Q-38 -96 -30 -110 Q-20 -126 4 -126 Q30 -126 33 -104 Q36 -90 31 -78 Q28 -84 27 -92 Q20 -106 2 -106 Q-10 -106 -18 -100 Q-25 -94 -26 -86 Q-28 -78 -31 -76z',HH);for(const q of['M-24 -104 Q-14 -119 8 -119','M-13 -107 Q0 -114 17 -111','M20 -117 Q28 -112 30 -102'])pth(q,null,'#ffffff55',2.4)}
   if(ha==12){pth('M-32 -80 Q-37 -98 -30 -106 Q-31 -118 -18 -118 Q-12 -130 1 -123 Q14 -132 21 -119 Q34 -117 31 -104 Q36 -96 32 -80 Q28 -88 26 -95 Q17 -92 10 -100 Q2 -92 -8 -99 Q-16 -91 -25 -95 Q-29 -88 -32 -80z',HH);for(const q of['M-20 -108 Q-14 -117 -5 -113','M1 -110 Q9 -119 17 -110'])pth(q,null,'#fff4',2.5)}
+  if(ha==14){pth('M-31 -84 Q-34 -104 -26 -111 L-19 -119 L-13 -115 L-7 -124 L-1 -118 L6 -127 L11 -120 L20 -125 L22 -116 L30 -115 L29 -107 Q34 -98 31 -84 Q28 -95 23 -99 Q10 -104 0 -103 Q-14 -103 -23 -98 Q-28 -94 -31 -84z',HH);for(const q of['M-15 -106 L-9 -114','M-2 -107 L5 -117','M11 -107 L18 -115'])pth(q,null,'#ffffff3d',2.4)}
   if(ha==4||ha==5)pth('M-31 -82 Q-32 -116 0 -115 Q32 -116 31 -82 Q20 -92 8 -104 Q-10 -92 -31 -82z',HH);
   if(ha==6)pth('M-10 -106 L-16 -128 L-4 -118 L2 -136 L8 -118 L20 -128 L11 -106z',HH);
   if(ha==7)pth('M-32 -78 Q-34 -116 0 -115 Q34 -116 32 -78 L25 -94 L15 -90 L5 -96 L-6 -90 L-16 -96 L-24 -90z',HH);
