@@ -643,6 +643,11 @@ Los pies, para la próxima|Füße hoch, nächstes Mal|Data viitoare ridică pici
 Piernas de saltamontes|Beine wie ein Grashüpfer|Picioare de lăcustă
 El carrito no sabía nadar|Der Einkaufswagen kann nicht schwimmen|Căruciorul nu știe să înoate
 Frenazo de maestro|Bremsen wie ein Profi|Frână de maestru
+Pulsa para seguir|Knopf drücken zum Weitermachen|Apasă ca să continui
+¡La abuela liquida las llaves!|Omas Schlussverkauf!|Lichidare de stoc la bunica!
+{0} monedas = 1 llave|{0} Münzen = 1 Schlüssel|{0} monede = 1 cheie
+Cambias {0} monedas por {1} llaves|Du tauschst {0} Münzen gegen {1} Schlüssel|Schimbi {0} monede pe {1} chei
+No te llega para otra llave|Für noch einen Schlüssel reicht es nicht|Nu-ți ajung banii pentru încă o cheie
 `;
 // ===== utilidades =====
 const PAGE_URL=location.origin+location.pathname;
@@ -1278,6 +1283,7 @@ function step(dt){if(S.pl.length>4&&['roll','dice','move','land','crown'].includ
  const ip=i=>I[i]||null;
  switch(S.ph){
  case'intro':if(S.t>9||(S.t>1.2&&any)){if(S.md=='b')go('turn');else nextMG()}break;
+ case'shop':if(S.t>2&&!S.sz){S.sz=1;S.pl.forEach((q,i)=>{q.cr+=S.sh[i];q.co-=S.sh[i]*20});snd('win');meme('coin',1)}if(S.sz&&(S.t>8||(S.t>3.5&&any)))go('save');break;
  case'save':if(S.t>1.9&&S.t-dt<=1.9)snd('boom');if(S.t>2.6&&S.t-dt<=2.6){WH=-1;mT=T;snd('m21')}if(S.t>4.6){S.mg=FINI;S.m={t:0,p:S.pl.map(()=>({s:0}))};MG[FINI].init(S.m);go('mgin',{rd:S.pl.map(p=>p.cpu?1:0)});snd('alarm')}break;
  case'free':if(S.t>.4&&S.t-dt<=.4)meme('win',1);if(S.t>8||(S.t>3&&any))go('fin');break;
  case'hall':if(S.t>25||(S.t>1.5&&any)){S.pl=S.pl.filter(q=>!q.cpu);S.hl=null;go('lobby');setView('lobby')}break;
@@ -1291,7 +1297,7 @@ function step(dt){if(S.pl.length>4&&['roll','dice','move','land','crown'].includ
  case'cd':if(Math.floor(S.t/.8)!=Math.floor((S.t-dt)/.8))snd(S.t>=2.4?'alarm':'tick');if(S.t>2.5)go('mg');break;
  case'mg':{const m=S.m,M=MG[S.mg];m.t+=dt;const J=S.pl.map((q,i)=>{const v=I[i]||{p:0,d:-1,a:false,...M.bot(m,m.p[i],dt,i)};if(m.p[i].o)return{x:0,y:0,a:false,p:0,d:-1};return v});M.step(m,J,dt);if(m.done)go('mgend');break}
  case'mgend':if(S.t>1.1){const s=S.m.p.map(q=>q.s);if(S.mg==FINI){endFin(s);break}S.rk=s.map(v=>s.filter(w=>w>v+1e-6).length);const tie=S.rk.every(r=>r==0);S.gn=S.rk.map(r=>tie?4:PTS(r,s.length));S.pl.forEach((q,i)=>{q.co+=S.gn[i];if(S.rk[i]==0&&!tie)q.win++});snd('win');go('mgout')}break;
- case'mgout':if(S.t>.55&&S.t-dt<=.55){S._wl=!S._wl;meme(S._wl||Math.max(...S.rk)<1?'win':'lose',1)};if(S.t>8||(S.t>2&&any)){if(S.r>=S.R){let mx=Math.max(...S.pl.map(q=>q.win));S.bo=S.pl.map(q=>mx&&q.win==mx?1:0);if(S.md=='b')S.pl.forEach((q,i)=>q.cr+=S.bo[i]);go('save')}else{S.r++;if(S.md=='b')go('turn',{turn:0,ag:0});else nextMG()}}break;
+ case'mgout':if(S.t>.55&&S.t-dt<=.55){S._wl=!S._wl;meme(S._wl||Math.max(...S.rk)<1?'win':'lose',1)};if(S.t>8||(S.t>2&&any)){if(S.r>=S.R){let mx=Math.max(...S.pl.map(q=>q.win));S.bo=S.pl.map(q=>mx&&q.win==mx?1:0);if(S.md=='b')S.pl.forEach((q,i)=>q.cr+=S.bo[i]);if(S.md=='b'&&S.pl.some(q=>q.co>=20))go('shop',{sh:S.pl.map(q=>Math.floor(q.co/20)),sz:0});else go('save')}else{S.r++;if(S.md=='b')go('turn',{turn:0,ag:0});else nextMG()}}break;
  case'fin':if(S.t>4&&any){S.m=null;go('hall')}break}}
 // el ultimo en pie saca al Tio Bigotes y se lleva el premio; despues, el recuento final
 function endFin(s){let h=0;s.forEach((v,i)=>{if(v>s[h])h=i});S.hero=h;S.bo=S.bo||S.pl.map(()=>0);if(S.md=='b'){S.pl[h].cr+=HK();S.bo[h]+=HK()}else S.pl[h].co+=10;const k=q=>S.md=='b'?q.cr*1e4+q.co:q.co;S.rk=S.pl.map(q=>S.pl.filter(w=>k(w)>k(q)).length);record();snd('win');go('free')}
@@ -1301,7 +1307,7 @@ const banner=(t,y,z=52,c=SUN)=>{rr(230,y-38,820,76,24,INK,null);tx(t,640,y,z,c,{
 const die=(x,y,n,s=1,r=0)=>at(x,y,()=>{rr(-44,-38,88,88,20,INK,null);rr(-44,-44,88,88,20,'#fff',INK,6);for(const[a,b]of[[],[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[1,-1],[-1,1],[1,1]],[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]][n]||[])el(a*22,b*22,9,9,RED,null)},s,s,r);
 const conf=()=>{for(let i=0;i<70;i++)at((i*181+Math.sin(T+i)*40)%W,(i*97+T*(90+i%5*30))%(H+40)-20,()=>{g.fillStyle=[RED,SUN,'#fff','#5cc8ff','#8fe06a'][i%5];g.fillRect(-6,-9,12,18)},1,Math.cos(T*5+i))};
 function draw(S){const p=S.pl[S.turn]||{};switch(S.ph){
- case'intro':drawIntro(S);break;case'save':drawSave(S);break;case'free':drawFree(S);break;case'hall':drawHall(S);break;
+ case'intro':drawIntro(S);break;case'shop':drawShop(S);break;case'save':drawSave(S);break;case'free':drawFree(S);break;case'hall':drawHall(S);break;
  case'turn':case'roll':case'dice':case'move':case'land':case'crown':{board(S);hud(S);tx(F('Ronda {0} de {1}',S.r,S.R),640,104,28);const[x,y]=spos(Math.round(p.pos||0));
   if(S.ph=='turn'){die(x,y-148,S.d||1,.62,Math.sin(T*20)*.12);banner(F(p.cpu?'Le toca a {0}':'Le toca a {0}: ¡tira el dado!',p.n),168,40,'#fff')}
   if(S.ph=='roll')die(x,y-150,S.d,.85+Math.sin(Math.min(1,S.t*4)*Math.PI)*.4);
@@ -1450,7 +1456,7 @@ function mstep(i,t,md){const d=md=='f'?.19:md=='c'?.34:.27,j=i%64;if(j==0||!MS.p
  if(md=='f'){if(q%8==0)drum('k',t,.26);if(q%4==2)drum('h',t,.05);if(q%8==4)drum('s',t,.06)}else if(md=='b'){if(q==0)drum('k',t,.14);if(q%8==4)drum('h',t,.035)}
  return d}
 const tactil=matchMedia('(pointer:coarse)').matches;
-const mode=()=>role=='pad'||view=='pad'||view=='join'||tactil&&view=='home'?'':S&&view=='game'?['intro','save'].includes(S.ph)?'c':['cd','mg'].includes(S.ph)?'f':'b':'b';
+const mode=()=>role=='pad'||view=='pad'||view=='join'||tactil&&view=='home'?'':S&&view=='game'?['intro','shop','save'].includes(S.ph)?'c':['cd','mg'].includes(S.ph)?'f':'b':'b';
 // cada mapa trae su cancion (musica/0..3.mp3). undefined: sin pedir, 0: cargando, null: no hay y toca la musica inventada
 const CAN={};let sonando=null;
 async function carga(k){try{const r=await fetch('musica/'+k+'.mp3');if(!r.ok)throw 0;const b=await dec(await r.arrayBuffer()),g0=adjust(b).gain*.6;for(let c=0;c<b.numberOfChannels;c++){const x=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]*=g0}CAN[k]=b}catch(e){CAN[k]=null;setTimeout(()=>{if(CAN[k]===null)delete CAN[k]},60000)}}
@@ -1577,6 +1583,9 @@ const GT=[['La abuela nunca falla','Más rápido que la chancla'],['El cactus no
 // ===== escenas =====
 function drawIntro(S){dungeon();captive(900,600,1.05,false);cage(900,0);at(1175,690,()=>granny(0,0,0),1.7);llave(1175,430+Math.sin(T*3)*6,1.2,-.15);rr(50,200,590,400,30,CREAM,INK,8);wrap('¡La abuela ha encerrado al Tío Bigotes!',345,262,36,530,RED,{s:0});wrap('Se ha zampado todas sus sarmale de Navidad.',345,352,25,520,INK,{s:0});wrap(S.md=='b'?'Conseguid llaves en el tablero. Al final abrís la jaula y salís corriendo: cada llave es ventaja.':'Ganad minijuegos. Al final abrís la jaula y salís corriendo: cada victoria es ventaja.',345,440,25,520,INK,{s:0});wrap(S.md=='b'?F('Quien lo saque de allí se lleva {0} llaves más.',HK()):'Quien lo saque de allí se lleva 10 puntos.',345,540,25,520,RED,{s:0});S.pl.forEach((p,i)=>{const n=S.pl.length;guy(n>4?74+i*540/(n-1):100+i*130,712,n>4?.56:.74,p.av,{i,up:S.t>1&&Math.floor(S.t*2)%S.pl.length==i})});if(S.t>1.2)tx('Pulsa para empezar',860,664,28,'#fff')}
 // todos meten sus llaves y la jaula se abre; la abuela se despierta
+function drawShop(S){fair(1);bulbs(8,20);const n=S.pl.length,G=n>4,w=G?1250/n:290,z=G?.72:1;at(640,366,()=>granny(0,0,0),1.55);rr(400,300,480,84,12,'#a85a35',INK,7);for(let i=0;i<8;i++)rr(400+i*60,292,60,26,8,i%2?'#fff':RED,INK,4);tx(F('{0} monedas = 1 llave',20),640,350,32,'#fff',{mw:450});rr(190,18,900,82,26,INK,null);tx('¡La abuela liquida las llaves!',640,60,46,SUN,{mw:850,b:1});if(S.sz)conf();
+ S.pl.forEach((q,i)=>{const k=S.sh?S.sh[i]:0,x=640+(i-(n-1)/2)*w,u=S.sz&&k;guy(x,612,1.02*z,q.av,{i,up:u,k:S.sz&&!k});rr(x-w/2+5,628,w-10,74,16,PC[i]);tx(q.n,x,644,G?19:22,'#fff',{s:4,mw:w-24});llave(x-w*.27,680,.36);tx(q.cr,x-w*.27+22,680,G?19:23,'#fff',{s:3,al:'left'});coin(x+w*.12,680,G?9:11);tx(q.co,x+w*.12+15,680,G?19:23,'#fff',{s:3,al:'left'});
+  if(u){const y=612-168*z-Math.min(1,(S.t-2)*4)*22+Math.sin(T*4+i)*4;llave(x-34*z,y,.72*z,-.15);tx('+'+k,x+34*z,y,42*z,SUN,{b:1})}});if(S.t>3.5)tx('Pulsa para seguir',1120,130,24,'#fff')}
 function drawSave(S){dungeon();const u=S.t,op=clamp((u-1.9)/.6,0,1);captive(900,600,1.05,op>=1);if(op<1)cage(900,op);S.pl.forEach((q,i)=>{const r=clamp(u/1.3-i*.08,0,1),x=-60+r*(260+i*(S.pl.length>4?62:115));guy(x,690-(i%2)*34,1.05,q.av,{w:r<1,up:u>2.2,i});if(u<1.9)llave(x+52,600-(i%2)*34,.7,r<1?0:Math.sin(u*14)*.5)});if(u>2.6){const k=clamp((u-2.6)*4,0,1);at(1330-k*180,700,()=>granny(0,0,1),2.6)}rr(120,20,1040,82,24,INK,null);tx(u<2.6?'¡Todas las llaves a la vez!':'¡La abuela se ha despertado! ¡CORRED!',640,62,42,SUN,{mw:980,b:u>=2.6})}
 function drawFree(S){g.fillStyle=grad(0,H,'#1b8f97','#ffd58a');g.fillRect(0,0,W,H);el(640,560,420,420,'#fff0bd',null);for(let i=0;i<12;i++)fir(i*118,560,1.5+(i%3)*.25);g.fillStyle='#86ab62';g.fillRect(0,556,W,170);conf();const h=S.hero||0,p=S.pl[h];captive(760,640,1.15,true);guy(430,650,1.9,p.av,{up:1,i:h});S.pl.forEach((q,i)=>{if(i!=h)guy(S.pl.length>4?46+i*42:90+i*70,700,S.pl.length>4?.56:.72,q.av,{i,k:1})});rr(110,20,1060,120,24,INK,null);tx(F('¡{0} ha sacado de allí al Tío Bigotes!',p.n),640,60,44,SUN,{mw:1000,b:1});tx(S.md=='b'?F('Premio: {0} llaves más',HK()):'Premio: 10 puntos más',640,112,28,'#fff')}
 // ===== clasificacion eterna ===== se guarda en el ordenador que crea la partida
@@ -1687,7 +1696,7 @@ stick.onpointerdown=e=>{e.preventDefault();sp=e.pointerId;stick.setPointerCaptur
 const A=$('btnA');A.onpointerdown=e=>{e.preventDefault();A.setPointerCapture(e.pointerId);PADI[2]=1;PADI[3]++;A.classList.add('on');try{navigator.vibrate?.(15)}catch(x){}};A.onpointerup=A.onpointercancel=()=>{PADI[2]=0;A.classList.remove('on')};
 A.onkeydown=e=>{if(!e.repeat&&/Space|Enter/.test(e.code)){e.preventDefault();PADI[2]=1;PADI[3]++}};A.onkeyup=()=>PADI[2]=0;$('pad').addEventListener('contextmenu',e=>e.preventDefault());
 let pk='';function padUI(f){padMem();const p=D.pl[0];if(!p)return;const i=S?S.pl.findIndex(q=>q.id==myPeer+':0'):-1,me=S&&S.pl[i];let t='Conectando...',a='¡DALE!';
- if(S){if(i<0)t=S.ph=='lobby'?'La sala está llena o aún te estoy sentando':'Partida en marcha. Entras en la siguiente';else switch(S.ph){case'lobby':t='¡Dentro! Mira la pantalla grande';break;case'turn':t=S.turn==i?'¡Te toca!':F('Le toca a {0}',S.pl[S.turn].n);a=S.turn==i?'TIRAR DADO':'¡DALE!';break;case'mgin':t=MG[S.mg]?.c;a=S.rd[i]?'¡LISTO!':'ESTOY LISTO';break;case'cd':t='Preparado...';break;case'mg':t=S.m.p[i]?.o?'Eliminado. Ríete de los demás':MG[S.mg]?.c;break;case'mgout':t=F('Has quedado {0}º: +{1}',S.rk[i]+1,S.gn[i]);a='SEGUIR';break;case'fin':t=S.rk[i]==0?'¡Has ganado la verbena!':F('Has quedado {0}º',S.rk[i]+1);a='SEGUIR';break;default:t='Mira la pantalla grande'}}
+ if(S){if(i<0)t=S.ph=='lobby'?'La sala está llena o aún te estoy sentando':'Partida en marcha. Entras en la siguiente';else switch(S.ph){case'lobby':t='¡Dentro! Mira la pantalla grande';break;case'turn':t=S.turn==i?'¡Te toca!':F('Le toca a {0}',S.pl[S.turn].n);a=S.turn==i?'TIRAR DADO':'¡DALE!';break;case'mgin':t=MG[S.mg]?.c;a=S.rd[i]?'¡LISTO!':'ESTOY LISTO';break;case'cd':t='Preparado...';break;case'mg':t=S.m.p[i]?.o?'Eliminado. Ríete de los demás':MG[S.mg]?.c;break;case'mgout':t=F('Has quedado {0}º: +{1}',S.rk[i]+1,S.gn[i]);a='SEGUIR';break;case'shop':t=S.sh&&S.sh[i]?F('Cambias {0} monedas por {1} llaves',S.sh[i]*20,S.sh[i]):'No te llega para otra llave';a='SEGUIR';break;case'fin':t=S.rk[i]==0?'¡Has ganado la verbena!':F('Has quedado {0}º',S.rk[i]+1);a='SEGUIR';break;default:t='Mira la pantalla grande'}}
  const st=me&&S.ph!='lobby'?(S.md=='b'?F('{0} llaves, {1} monedas',me.cr,me.co):F('{0} monedas',me.co)):F('Partida {0}',code),k=[t,a,st,p.n,p.av,i].join();if(!f&&k==pk)return;pk=k;$('padmsg').textContent=L(t);A.textContent=L(a);$('padc2').textContent=st;$('padn').textContent=p.n;$('pad').style.background=i>=0?['#a82b20','#14559c','#a86c08','#5d3096','#17713f','#b03562','#0f6f77','#5f3d26'][i]:'#13808a';mini($('padcv'),p.av)}
 $('padE').onclick=()=>openEd(0);
 let sb='home';for(const k of['bSn','lSn'])$(k).onclick=()=>{sb=view;unlock();setView('snds');sndUI();picUI();musUI()};$('sB').onclick=()=>setView(sb);document.querySelectorAll('.lang').forEach(s=>s.onchange=()=>{setLang(s.value,1);s.blur()});
@@ -1704,7 +1713,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  pads();if(role=='pad'){const q=Object.values(GP)[0];D.i=[q?[hyp(q.x,q.y)>hyp(PADI[0],PADI[1])?q.x:PADI[0],hyp(q.x,q.y)>hyp(PADI[0],PADI[1])?q.y:PADI[1],PADI[2]||(q.a?1:0),PADI[3]+q.c,...MC]:[...PADI,...MC]]}else D.i=D.pl.map((_,k)=>kb(k));
  if(hosting&&S){sync();if(S.ph!='lobby')step(dt)}else if(role!='home')pull(dt);
  netTick(now);
- if(S&&S.ph!=lph){lph=S.ph;if(['roll','mgin','cd','save','lobby'].includes(lph))hush()}
+ if(S&&S.ph!=lph){lph=S.ph;if(['roll','mgin','cd','shop','save','lobby'].includes(lph))hush()}
  if(S&&S.q)for(const[n,s]of S.q)if(n>sfxSeen||n<sfxSeen-20){sfxSeen=n;if(role!='pad'){const q=/^m(\d+)$/.exec(s);q?playM(+q[1]):/^i\d/.test(s)?showPic(s):/^a\d/.test(s)?playA(+s.slice(1)):SFX[s]?.()}}
  if(view=='lobby')lobbyUI();if(view=='join')roomsUI();if(view=='ctl')ctlTick();if(view=='pad'){$('rx').hidden=true;padUI();return}if(view=='edit'&&ed)mini($('edcv'),ed.av,{f:Math.sin(T)>0?1:-1});
  setMap(view=='game'&&S&&S.ph!='lobby'?S.mp|0:mapPrev());
