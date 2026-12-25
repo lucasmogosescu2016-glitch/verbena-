@@ -1,4 +1,4 @@
-const M='verbena-musica-6e4bcb82',C='verbena-2f8826dc',F=['./','./manifest.webmanifest','./qrcode.js','./peerjs.min.js','./icon-192.png','./icon-512.png','./chango-latin-400-normal.woff2','./chango-latin-ext-400-normal.woff2','./fredoka-latin-600-normal.woff2','./fredoka-latin-ext-600-normal.woff2'];
+const M='verbena-musica-6e4bcb82',C='verbena-91d12818',F=['./','./manifest.webmanifest','./qrcode.js','./peerjs.min.js','./icon-192.png','./icon-512.png','./chango-latin-400-normal.woff2','./chango-latin-ext-400-normal.woff2','./fredoka-latin-600-normal.woff2','./fredoka-latin-ext-600-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C&&x!=M).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!='GET'||new URL(e.request.url).origin!=location.origin)return;
